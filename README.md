@@ -57,6 +57,10 @@ Returns a JSON array containing cloud service information, including service ID,
 
 Returns a JSON object containing the application status, developer name and environment.
 
+## Port Configuration: Local vs Production
+
+During local development, the Express application uses port 8080 by default when no PORT environment variable is set. It can be accessed at `http://localhost:8080`. The configuration `process.env.PORT || 8080` first checks for a PORT environment variable and uses its value; otherwise, it falls back to 8080. In production, Vercel manages incoming requests through its deployment infrastructure. Unlike a traditional local server, a Vercel deployment does not normally require the application to listen on a fixed port such as 8080. The configuration provides a local fallback and supports an environment-provided port where available, while Vercel manages production request routing automatically for deployments.
+
 ## Running the Application Locally
 
 1. Clone the GitHub repository:
@@ -87,13 +91,6 @@ Returns a JSON object containing the application status, developer name and envi
 
    `http://localhost:8080`
 
-## Port Configuration
-
-- **Local Development:** The application uses port `8080` by default when no environment port is specified. It can be accessed through `http://localhost:8080`.
-- **Environment Variable:** The configuration `process.env.PORT || 8080` checks whether a port is provided through the environment variable.
-- **Vercel Deployment:** Vercel manages the production runtime and routes incoming requests to the deployed application. The deployment environment provides the necessary runtime configuration.
-- **Dynamic Port Configuration:** The application uses the assigned `PORT` value when available and falls back to `8080` otherwise.
-- **Compatibility:** This configuration supports local development and cloud deployment without hard-coding port `8080` for every environment.
 
 ## Deployment
 
