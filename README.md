@@ -39,4 +39,8 @@ The Enterprise Cloud Service Catalog is a Node.js web application developed usin
 
 ## Port Configuration
 
-The application uses `process.env.PORT || 8080` for port configuration. During local development, it uses port **8080** by default. When deployed on Vercel, the application reads the port provided through the environment configuration, allowing it to run in the cloud environment without relying on a fixed local port.
+- **Local Development:** The application uses port `8080` by default when running locally. It can be accessed at `http://localhost:8080`.
+- **Environment Variable:** The configuration `process.env.PORT || 8080` checks whether a port is provided through the environment variable.
+- **Vercel Deployment:** During production deployment, Vercel provides the required port through the `PORT` environment variable.
+- **Dynamic Port Binding:** The application automatically uses the cloud-assigned port instead of forcing port `8080`.
+- **Compatibility:** This configuration allows the same Express application to run locally and on Vercel without changing the server code.
