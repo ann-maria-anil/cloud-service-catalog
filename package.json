@@ -1,0 +1,22 @@
+
+{
+  "name": "cloud-catalog",
+  "version": "1.0.0",
+  "description": "Enterprise Cloud Service Catalog - Cloud Services PaaS Project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cloud",
+    "catalog",
+    "express",
+    "paas"
+  ],
+  "author": "Ann Maria Anil",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
